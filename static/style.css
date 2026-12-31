@@ -474,6 +474,35 @@ body.dark .lan-big { color: var(--cyan-1); }
 }
 .toast.show { opacity: 1; }
 
+/* TUTORIAL VIEW */
+.tut-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 18px;
+}
+.tut-card { display: flex; flex-direction: column; gap: 8px; }
+.tut-card h3 { margin: 2px 0 4px; font-size: 15px; color: var(--text); }
+.tut-num {
+  width: 32px; height: 32px; border-radius: 10px;
+  display: grid; place-items: center;
+  font-weight: 800; font-size: 14px; color: #fff;
+}
+.tut-num.c1 { background: linear-gradient(135deg, var(--pink-1), var(--pink-2)); }
+.tut-num.c2 { background: linear-gradient(135deg, var(--cyan-2), var(--cyan-1)); }
+.tut-num.c3 { background: linear-gradient(135deg, var(--purple-2), var(--purple-1)); }
+.tut-num.c4 { background: linear-gradient(135deg, var(--orange-1), var(--orange-2)); }
+.tut-steps {
+  margin: 0; padding-left: 18px;
+  display: flex; flex-direction: column; gap: 6px;
+  color: var(--muted); font-size: 12.8px; line-height: 1.5;
+}
+.tut-steps strong { color: var(--text); }
+.tut-steps code {
+  background: var(--bg-inset); padding: 1px 5px; border-radius: 4px;
+  font-size: 11.5px; color: #2563eb;
+}
+body.dark .tut-steps code { color: var(--cyan-1); }
+
 @media (max-width: 1120px) {
   .dash-grid, .master-grid, .settings-grid { grid-template-columns: 1fr; }
   .body-grid { grid-template-columns: 1fr; }

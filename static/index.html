@@ -20,6 +20,7 @@
         <button class="top-tab" data-view="trips">Surat Tugas</button>
         <button class="top-tab" data-view="timpa">Print Timpa</button>
         <button class="top-tab" data-view="master">Pegawai &amp; SBU</button>
+        <button class="top-tab" data-view="tutorial">Tutorial</button>
       </nav>
 
       <div class="top-actions">
@@ -55,6 +56,9 @@
           </button>
           <button class="side-item" data-view="settings">
             <span class="ico">⚙️</span> Pengaturan
+          </button>
+          <button class="side-item" data-view="tutorial">
+            <span class="ico">📖</span> Tutorial
           </button>
         </div>
 
@@ -310,6 +314,84 @@
                   • Posisi Kertas: sisi cetak menghadap <strong>ke depan</strong>, posisi <strong>terbalik (Blok I di bawah)</strong>.
                 </div>
               </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 6: TUTORIAL PEMAKAIAN -->
+        <section id="view-tutorial" class="view">
+          <div class="view-head">
+            <div>
+              <h2>📖 Panduan Pemakaian Aplikasi SPJ &amp; SPPD PB3</h2>
+              <div class="muted">Langkah singkat dari input Surat Tugas sampai cetak semua berkas dan print timpa di Epson L121.</div>
+            </div>
+          </div>
+
+          <div class="tut-grid">
+            <div class="neo-card tut-card">
+              <div class="tut-num c1">1</div>
+              <h3>Input Surat Tugas (Sekali Saja)</h3>
+              <ol class="tut-steps">
+                <li>Buka menu <strong>Surat Tugas</strong> lalu klik tombol <strong>+ Tambah Surat Tugas</strong> (atau tombol <strong>+ ST Baru</strong> di kiri bawah).</li>
+                <li>Isi <strong>Nomor ST</strong>, <strong>Tanggal ST</strong>, <strong>Perusahaan/Tujuan</strong>, dan <strong>Tanggal Pelaksanaan</strong>.</li>
+                <li>Pilih <strong>Provinsi</strong> dan <strong>Mode Tarif</strong> (Luar Kota / Dalam Kota &gt; 8 Jam / Rapat) — tarif SBU &amp; potongan <code>60%</code> langsung terisi otomatis!</li>
+                <li>Klik nama-nama <strong>Peserta</strong> sesuai urutan di Surat Tugas, lalu klik <strong>Simpan Surat Tugas</strong>.</li>
+              </ol>
+            </div>
+
+            <div class="neo-card tut-card">
+              <div class="tut-num c2">2</div>
+              <h3>Generate Berkas SPJ 1-Klik</h3>
+              <ol class="tut-steps">
+                <li>Di kartu Surat Tugas yang sudah dibuat, cukup klik tombol dokumen yang dibutuhkan:</li>
+                <li><strong>Rincian PDF:</strong> Kwitansi Rincian Biaya per orang (otomatis rumus 60% &amp; Terbilang).</li>
+                <li><strong>SPPD Depan:</strong> Halaman depan SPD per peserta, siap cetak bolak-balik di kertas asli ber-cap.</li>
+                <li><strong>Nominatif PDF / XLSX:</strong> Daftar Nominatif A4 Landscape (tanpa Penginapan &amp; Taksi Lokal, rumus Excel aktif).</li>
+                <li><strong>DPRill:</strong> Daftar Pengeluaran Riil per peserta (NIP atas &amp; bawah otomatis sinkron).</li>
+              </ol>
+            </div>
+
+            <div class="neo-card tut-card">
+              <div class="tut-num c3">3</div>
+              <h3>Laporan Perjalanan Dinas &amp; Foto</h3>
+              <ol class="tut-steps">
+                <li>Pada kartu Surat Tugas, klik tombol <strong>Laporan &amp; Foto</strong>.</li>
+                <li>Upload semua foto dokumentasi kegiatan (JPG/PNG) sekaligus.</li>
+                <li>Jika foto diambil pakai <em>GPS Map Camera</em> (ada kotak peta/tanggal di bawah), centang <strong>Auto-Crop Card GPS Map Camera</strong> agar otomatis bersih.</li>
+                <li>Klik <strong>⬇️ Download Laporan PDF</strong> — laporan 3–4 halaman berbingkai ganda langsung siap cetak!</li>
+              </ol>
+            </div>
+
+            <div class="neo-card tut-card">
+              <div class="tut-num c4">4</div>
+              <h3>Print Timpa SPPD Belakang (Epson L121)</h3>
+              <ol class="tut-steps">
+                <li>Buka menu <strong>Print Timpa</strong>, pilih perusahaan atau klik <strong>+ Scan Baru</strong> untuk upload scan ber-cap baru.</li>
+                <li>Seret teks pakai mouse atau geser halus pakai <strong>panah keyboard</strong> (<code>0.5 mm</code>, tahan <code>Shift</code> = <code>2 mm</code>) tepat di sebelah titik dua (<code>:</code>).</li>
+                <li>Klik <strong>⬇️ Download PDF</strong> (paling stabil) atau <strong>🖨️ Print Timpa</strong>.</li>
+                <li><strong>Setting Print:</strong> Paper <strong>A4</strong>, Scale <strong>100% / Actual Size</strong>, Margins <strong>None</strong> (Offset default Epson L121 sudah diset <strong>Y = +4 mm</strong>).</li>
+                <li><strong>Posisi Kertas di Tray Belakang Epson L121:</strong> sisi ber-cap menghadap <strong>ke depan (ke arah kamu)</strong>, posisi <strong>terbalik (Blok I di bawah masuk duluan)</strong>. Tes 1 lembar di HVS kosong dulu lalu terawang!</li>
+              </ol>
+            </div>
+
+            <div class="neo-card tut-card">
+              <div class="tut-num c1">5</div>
+              <h3>Master Pegawai, SBU, &amp; Pejabat</h3>
+              <ol class="tut-steps">
+                <li>Buka menu <strong>Pegawai &amp; SBU</strong> untuk menambah pegawai baru (Nama, NIP, Golongan, Jabatan) — otomatis muncul di pilihan peserta ST.</li>
+                <li>Seluruh <strong>38 Provinsi SBU</strong> sudah terisi otomatis di tabel kanan.</li>
+                <li>Jika ada pergantian Direktur, PPK, Bendahara, atau Pemegang Uang Muka, ubah sekali di menu <strong>Pengaturan</strong> dan seluruh dokumen baru otomatis mengikuti.</li>
+              </ol>
+            </div>
+
+            <div class="neo-card tut-card">
+              <div class="tut-num c2">6</div>
+              <h3>Berbagi Akses Lewat WiFi Kantor</h3>
+              <ol class="tut-steps">
+                <li>Pastikan laptop ini dan laptop/HP teman tersambung ke <strong>WiFi kantor yang sama</strong>.</li>
+                <li>Klik <strong>pil hijau alamat WiFi</strong> di pojok kanan atas untuk menyalin link (contoh: <code>http://172.16.22.164:8000</code>).</li>
+                <li>Kirim link tersebut ke teman — mereka cukup membukanya di Chrome (Windows/Mac/HP) tanpa install apa-apa dan tanpa <code>ngrok</code>!</li>
+              </ol>
             </div>
           </div>
         </section>
