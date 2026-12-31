@@ -5,4 +5,4 @@ Comment=Aplikasi Otomatisasi SPJ & SPPD Direktorat Pengelolaan B3
 Exec="/home/al_juan/Documents/Begadang PB3/app_spj_pb3/run.sh"
 Terminal=false
 Categories=Office;
-Icon=/home/al_juan/Documents/Begadang PB3/app_spj_pb3/static/icon.svg
+Icon=/home/al_juan/Documents/Begadang PB3/app_spj_pb3/static/logo-klh.png

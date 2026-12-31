@@ -27,13 +27,16 @@ from reportlab.platypus import (
 
 ROOT_WORKSPACE = "/home/al_juan/Documents/Begadang PB3"
 TEMPLATE_XLSX = os.path.join(ROOT_WORKSPACE, "kirim fito.xlsx")
+LOCAL_LOGO_PNG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static", "logo-klh.png")
 
 
 def get_logo_bytes() -> bytes:
+    if os.path.exists(LOCAL_LOGO_PNG):
+        with open(LOCAL_LOGO_PNG, "rb") as f:
+            return f.read()
     if os.path.exists(TEMPLATE_XLSX):
         with zipfile.ZipFile(TEMPLATE_XLSX) as z:
             return z.read("xl/media/image1.jpeg")
-    # Fallback 1x1 white jpeg if template missing
     buf = io.BytesIO()
     PILImage.new("RGB", (64, 64), (255, 255, 255)).save(buf, "JPEG")
     return buf.getvalue()
