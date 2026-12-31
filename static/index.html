@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPJ & SPPD PB3 — Dashboard</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="shell">
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-orb">B3</div>
+        <div class="brand-box">SPJ PB3</div>
+      </div>
+
+      <nav class="top-tabs" id="topTabs">
+        <button class="top-tab active" data-view="overview">Overview</button>
+        <button class="top-tab" data-view="trips">Surat Tugas</button>
+        <button class="top-tab" data-view="timpa">Print Timpa</button>
+        <button class="top-tab" data-view="master">Pegawai &amp; SBU</button>
+      </nav>
+
+      <div class="top-actions">
+        <button class="lan-pill" id="lanPill" title="Klik untuk salin alamat WiFi lokal">
+          <span class="dot-online"></span>
+          <span id="lanUrlText">WiFi: ...</span>
+        </button>
+        <button class="theme-btn" id="btnTheme" title="Ganti Mode Terang / Gelap">🌙</button>
+        <div class="notif-btn" id="notifCountWrap" title="Total Surat Tugas">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="notif-badge" id="notifBadge">0</span>
+        </div>
+        <div class="avatar" title="Direktorat Pengelolaan B3">PB</div>
+      </div>
+    </header>
+
+    <div class="body-grid">
+      <!-- LEFT SIDEBAR -->
+      <aside class="sidebar">
+        <div class="side-label">Menu Utama</div>
+        <div class="side-nav" id="sideNav">
+          <button class="side-item active" data-view="overview">
+            <span class="ico">◉</span> Overview
+          </button>
+          <button class="side-item" data-view="trips">
+            <span class="ico">📄</span> Surat Tugas
+          </button>
+          <button class="side-item" data-view="timpa">
+            <span class="ico">🖨️</span> Print Timpa
+          </button>
+          <button class="side-item" data-view="master">
+            <span class="ico">👥</span> Pegawai &amp; SBU
+          </button>
+          <button class="side-item" data-view="settings">
+            <span class="ico">⚙️</span> Pengaturan
+          </button>
+        </div>
+
+        <div class="side-footer-card">
+          <div class="sf-title">Dit. Pengelolaan B3</div>
+          <div class="sf-sub">KLH / BPLH · Offline + WiFi</div>
+          <button class="glow-cyan-btn" id="btnQuickNewTrip">+ ST Baru</button>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <main class="main-panel">
+        <!-- VIEW 1: OVERVIEW (modeled directly on Pasted image.png) -->
+        <section id="view-overview" class="view active">
+          <div class="dash-grid">
+            <!-- Col 1: 2 Pink Donut Cards + Vertical Bars + Area Chart -->
+            <div class="dash-col">
+              <div class="donut-row">
+                <div class="neo-card donut-card">
+                  <svg class="donut-svg" viewBox="0 0 100 100">
+                    <defs>
+                      <linearGradient id="gradPink" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#ff1b6b"/>
+                        <stop offset="100%" stop-color="#ff5e92"/>
+                      </linearGradient>
+                    </defs>
+                    <circle cx="50" cy="50" r="38" class="donut-track"/>
+                    <circle cx="50" cy="50" r="38" class="donut-ring" id="donutRing1" stroke="url(#gradPink)"/>
+                  </svg>
+                  <div class="donut-val" id="donutVal1">0%</div>
+                  <div class="donut-lbl">ST Selesai</div>
+                </div>
+
+                <div class="neo-card donut-card">
+                  <svg class="donut-svg" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="38" class="donut-track"/>
+                    <circle cx="50" cy="50" r="38" class="donut-ring" id="donutRing2" stroke="url(#gradPink)"/>
+                  </svg>
+                  <div class="donut-val" id="donutVal2">0</div>
+                  <div class="donut-lbl">Total SPPD</div>
+                </div>
+              </div>
+
+              <!-- Vertical Gradient Capsules (Cyan / Orange / Cyan) -->
+              <div class="neo-card capsule-card">
+                <div class="capsule-bars" id="capsuleBars"></div>
+                <div class="capsule-legend">
+                  <div class="cl-title">Ringkasan SPJ</div>
+                  <div class="cl-item"><span class="cl-dot cyan"></span><span id="legEmp">0 Pegawai</span></div>
+                  <div class="cl-item"><span class="cl-dot orange"></span><span id="legSbu">38 Provinsi SBU</span></div>
+                </div>
+              </div>
+
+              <!-- Neon Pink Area Chart -->
+              <div class="neo-card chart-card">
+                <div class="card-kicker">Anggaran Per Surat Tugas</div>
+                <svg id="areaChart" class="chart-svg" viewBox="0 0 360 155" preserveAspectRatio="none"></svg>
+              </div>
+            </div>
+
+            <!-- Col 2: KPI Check + Recent ST List + Grouped Gradient Bar Chart -->
+            <div class="dash-col">
+              <div class="neo-card kpi-block">
+                <div class="card-kicker">Ringkasan Bulan Ini</div>
+                <div class="kpi-row">
+                  <div>
+                    <div class="kpi-big" id="kpiSt">0</div>
+                    <div class="kpi-sub">Surat Tugas</div>
+                  </div>
+                  <div>
+                    <div class="kpi-big" id="kpiSppd">0</div>
+                    <div class="kpi-sub">Lembar SPPD</div>
+                  </div>
+                  <button class="pill-dark" data-goto="trips">Check</button>
+                </div>
+                <div class="kpi-row" style="margin-top:14px;">
+                  <div>
+                    <div class="kpi-big" id="kpiBudgetShort">Rp 0</div>
+                    <div class="kpi-sub">Total Estimasi</div>
+                  </div>
+                  <div>
+                    <div class="kpi-big" id="kpiDone">0%</div>
+                    <div class="kpi-sub">Tuntas</div>
+                  </div>
+                  <button class="pill-dark" data-goto="timpa">Timpa</button>
+                </div>
+              </div>
+
+              <div class="neo-card recent-card">
+                <div class="card-kicker">Surat Tugas Terbaru</div>
+                <div id="recentList" class="recent-list"></div>
+              </div>
+
+              <div class="neo-card bar-card">
+                <div class="card-kicker">Peserta per Kegiatan</div>
+                <div id="groupedBars" class="grouped-bars"></div>
+              </div>
+            </div>
+
+            <!-- Col 3: 2 Neon Progress Bars + Dual Wave Chart + Glowing Action Pills -->
+            <div class="dash-col">
+              <div class="neo-card prog-card">
+                <div class="prog-bars">
+                  <div class="prog-track"><div class="prog-fill purple" id="progFill1" style="width:70%"></div></div>
+                  <div class="prog-track sm"><div class="prog-fill purple" style="width:45%"></div></div>
+                </div>
+                <div class="prog-stat">
+                  <div class="prog-big" id="progVal1">60%</div>
+                  <div class="kpi-sub">Tarif SBU</div>
+                </div>
+              </div>
+
+              <div class="neo-card prog-card">
+                <div class="prog-bars">
+                  <div class="prog-track"><div class="prog-fill cyan" id="progFill2" style="width:85%"></div></div>
+                  <div class="prog-track sm"><div class="prog-fill cyan" style="width:65%"></div></div>
+                </div>
+                <div class="prog-stat">
+                  <div class="prog-big" id="progVal2">7/7</div>
+                  <div class="kpi-sub">Modul Siap</div>
+                </div>
+              </div>
+
+              <div class="neo-card wave-card">
+                <div class="card-kicker">Distribusi Wilayah &amp; Biaya</div>
+                <svg id="waveChart" class="chart-svg" viewBox="0 0 320 130" preserveAspectRatio="none"></svg>
+                <div class="wave-labels" id="waveLabels"></div>
+              </div>
+
+              <div class="neo-card quick-pills-card">
+                <div class="qp-row">
+                  <button class="qp-pill purple" data-goto="trips">Kelola ST ▾</button>
+                  <div class="qp-meter">
+                    <div class="kpi-sub">Rincian &amp; SPPD</div>
+                    <div class="mini-track"><div class="mini-fill purple" style="width:82%"></div></div>
+                  </div>
+                </div>
+                <div class="qp-row">
+                  <button class="qp-pill pink" data-goto="timpa">Print Timpa ▾</button>
+                  <div class="qp-meter">
+                    <div class="kpi-sub">Epson L121 (+4mm)</div>
+                    <div class="mini-track"><div class="mini-fill pink" style="width:90%"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: SURAT TUGAS & 1-CLICK GENERATORS -->
+        <section id="view-trips" class="view">
+          <div class="view-head">
+            <div>
+              <h2>Daftar Surat Tugas &amp; Generator SPJ</h2>
+              <div class="muted">Input 1 kali → langsung download Rincian Biaya, SPPD Depan, DPRill, Nominatif, &amp; Laporan PDF.</div>
+            </div>
+            <div class="head-actions">
+              <input type="text" id="tripSearch" class="search-input" placeholder="Cari nomor ST / perusahaan..." />
+              <button class="glow-cyan-btn sm" id="btnAddTrip">+ Tambah Surat Tugas</button>
+            </div>
+          </div>
+
+          <div id="tripsContainer" class="trips-grid"></div>
+        </section>
+
+        <!-- VIEW 3: PRINT TIMPA (EMBEDDED) -->
+        <section id="view-timpa" class="view">
+          <div class="view-head">
+            <div>
+              <h2>Editor Print Timpa SPPD Belakang</h2>
+              <div class="muted">Drag &amp; drop teks di atas scan ber-cap, lalu Download PDF atau Print langsung ke Epson L121.</div>
+            </div>
+            <a href="/print-timpa/" target="_blank" class="glow-cyan-btn sm" style="text-decoration:none;">Buka Layar Penuh ↗</a>
+          </div>
+          <div class="iframe-wrap neo-card">
+            <iframe src="/print-timpa/" title="Print Timpa SPPD"></iframe>
+          </div>
+        </section>
+
+        <!-- VIEW 4: MASTER PEGAWAI & SBU -->
+        <section id="view-master" class="view">
+          <div class="master-grid">
+            <div class="neo-card">
+              <div class="view-head compact">
+                <h2>Master Data Pegawai</h2>
+              </div>
+              <form id="empForm" class="inline-form">
+                <input type="text" id="empNama" placeholder="Nama Lengkap" required />
+                <input type="text" id="empNip" placeholder="NIP (kosongkan jika non-ASN)" />
+                <input type="text" id="empGol" placeholder="Gol (IV/IX/II)" style="max-width:95px;" />
+                <input type="text" id="empJab" placeholder="Jabatan SPPD/Laporan" />
+                <button type="submit" class="glow-cyan-btn sm">+ Simpan</button>
+              </form>
+              <div class="table-wrap">
+                <table class="neo-table">
+                  <thead>
+                    <tr><th>Nama</th><th>NIP</th><th>Gol</th><th>Jabatan</th><th></th></tr>
+                  </thead>
+                  <tbody id="empTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="neo-card">
+              <div class="view-head compact">
+                <h2>Tabel Tarif SBU (38 Provinsi)</h2>
+                <input type="text" id="sbuSearch" class="search-input sm" placeholder="Cari provinsi..." />
+              </div>
+              <div class="table-wrap">
+                <table class="neo-table">
+                  <thead>
+                    <tr><th>Provinsi</th><th>Luar Kota</th><th>Dalam Kota</th><th>Diklat</th></tr>
+                  </thead>
+                  <tbody id="sbuTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 5: PENGATURAN -->
+        <section id="view-settings" class="view">
+          <div class="settings-grid">
+            <form id="settingsForm" class="neo-card form-card">
+              <h2>Pejabat Tetap &amp; Instansi</h2>
+              <div class="form-2">
+                <label>Direktur Pengelolaan B3<input name="direktur_nama" /></label>
+                <label>NIP Direktur<input name="direktur_nip" /></label>
+                <label>Pejabat Pembuat Komitmen (PPK)<input name="ppk_nama" /></label>
+                <label>NIP PPK<input name="ppk_nip" /></label>
+                <label>Bendahara Pengeluaran<input name="bendahara_nama" /></label>
+                <label>NIP Bendahara<input name="bendahara_nip" /></label>
+                <label>Pemegang Uang Muka (Nominatif)<input name="pum_nama" /></label>
+                <label>NIP Pemegang Uang Muka<input name="pum_nip" /></label>
+                <label>Satker<input name="satker" /></label>
+                <label>Instansi<input name="instansi" /></label>
+              </div>
+              <button type="submit" class="glow-cyan-btn sm" style="margin-top:14px;">Simpan Pengaturan</button>
+            </form>
+
+            <div class="neo-card form-card">
+              <h2>Akses WiFi Kantor (LAN) &amp; Printer</h2>
+              <div class="lan-box">
+                <div class="muted">Bagikan alamat ini ke teman 1 WiFi kantor (buka di Chrome Windows/Mac/HP):</div>
+                <div class="lan-big" id="settingsLanUrl">http://...</div>
+                <button class="pill-dark" id="btnCopyLan">Salin Alamat WiFi</button>
+              </div>
+              <div class="lan-box" style="margin-top:12px;">
+                <div class="muted"><strong>Kalibrasi Epson L121 (L120-Series):</strong></div>
+                <div class="muted" style="margin-top:6px; line-height:1.5;">
+                  • Paper Size: <strong>A4</strong> · Scale: <strong>100% / Actual Size</strong> · Margins: <strong>None</strong><br/>
+                  • Default Offset Print Timpa: <strong>X = 0 mm, Y = +4.0 mm</strong><br/>
+                  • Posisi Kertas: sisi cetak menghadap <strong>ke depan</strong>, posisi <strong>terbalik (Blok I di bawah)</strong>.
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD / EDIT SURAT TUGAS -->
+  <div class="modal-backdrop" id="tripModal">
+    <div class="modal-card neo-card">
+      <div class="modal-head">
+        <h2 id="modalTitle">Tambah Surat Tugas</h2>
+        <button class="close-btn" id="btnCloseModal">✕</button>
+      </div>
+      <form id="tripForm">
+        <input type="hidden" id="fTripId" />
+        <div class="form-2">
+          <label>Nomor Surat Tugas<input id="fNoSt" required placeholder="B.xxxx/G.3/PLB.4.x/12/2026" /></label>
+          <label>Tanggal Surat Tugas<input id="fTglSt" required placeholder="15 Desember 2026" /></label>
+          <label>Perusahaan / Instansi Tujuan<input id="fPerusahaan" required placeholder="PT ..." /></label>
+          <label>Kota Tujuan<input id="fKota" required placeholder="Bogor / Cilegon / Jakarta Selatan" /></label>
+          <label>Tanggal Berangkat<input id="fTglBerangkat" required placeholder="15 Des 2026" /></label>
+          <label>Tanggal Pulang<input id="fTglPulang" required placeholder="15 Des 2026" /></label>
+          <label>Provinsi (Auto Tarif SBU)
+            <select id="fProvinsi"></select>
+          </label>
+          <label>Mode Tarif
+            <select id="fModeTarif">
+              <option value="luar_kota">Luar Kota (SBU × 60%)</option>
+              <option value="dalam_kota">Dalam Kota &gt; 8 Jam (SBU × 60%)</option>
+              <option value="rapat">Rapat + Transportasi Riil</option>
+            </select>
+          </label>
+          <label>Jumlah Hari<input type="number" id="fHari" min="1" value="1" /></label>
+          <label>Tarif SBU (Rp)<input type="number" id="fTarif" value="430000" /></label>
+          <label>Persentase (%)<input type="number" id="fPersen" value="60" min="1" max="100" /></label>
+          <label>Status
+            <select id="fStatus">
+              <option value="Draft">Draft</option>
+              <option value="Proses">Proses</option>
+              <option value="Selesai">Selesai</option>
+            </select>
+          </label>
+          <label>Uang Rapat (opsional, Rp)<input type="number" id="fUangRapat" value="0" /></label>
+          <label>Transportasi Riil / DPRill (opsional, Rp)<input type="number" id="fTransportRiil" value="0" /></label>
+        </div>
+        <label style="margin-top:8px;">Narasi Perincian Biaya<input id="fNarasiBiaya" placeholder="Uang Harian Perjadin Jawa Barat" /></label>
+        <label style="margin-top:8px;">Maksud / Kegiatan Perjalanan Dinas<textarea id="fKegiatan" rows="2" required></textarea></label>
+        <label style="margin-top:8px;">Catatan Hasil Laporan (opsional, kosongkan untuk template otomatis)<textarea id="fHasilLaporan" rows="2"></textarea></label>
+
+        <div style="margin-top:10px;">
+          <div class="muted" style="margin-bottom:6px;">Pilih Peserta (klik sesuai urutan di ST):</div>
+          <div id="pesertaPicker" class="chip-picker"></div>
+        </div>
+
+        <div class="modal-foot">
+          <button type="button" class="pill-dark" id="btnCancelModal">Batal</button>
+          <button type="submit" class="glow-cyan-btn sm">Simpan Surat Tugas</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: PHOTO UPLOADER FOR LAPORAN -->
+  <div class="modal-backdrop" id="photoModal">
+    <div class="modal-card neo-card" style="max-width:560px;">
+      <div class="modal-head">
+        <h2 id="photoModalTitle">Foto Dokumentasi Laporan</h2>
+        <button class="close-btn" id="btnClosePhoto">✕</button>
+      </div>
+      <div class="muted" style="margin-bottom:10px;">Upload foto dokumentasi (JPG/PNG) untuk dimasukkan ke Laporan Perjalanan Dinas.</div>
+      <input type="file" id="photoFileInput" accept="image/*" multiple class="file-input" />
+      <label class="chk-line" style="margin-top:10px;">
+        <input type="checkbox" id="chkCropGps" />
+        <span>Auto-Crop Card GPS Map Camera di bagian bawah foto</span>
+      </label>
+      <div id="photoList" class="photo-list"></div>
+      <div class="modal-foot">
+        <button class="pill-dark" id="btnDonePhoto">Tutup</button>
+        <button class="glow-cyan-btn sm" id="btnDownloadLaporanNow">⬇️ Download Laporan PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
