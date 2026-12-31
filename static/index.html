@@ -473,7 +473,24 @@
       <div id="photoList" class="photo-list"></div>
       <div class="modal-foot">
         <button class="pill-dark" id="btnDonePhoto">Tutup</button>
-        <button class="glow-cyan-btn sm" id="btnDownloadLaporanNow">⬇️ Download Laporan PDF</button>
+        <button class="glow-cyan-btn sm" id="btnDownloadLaporanNow">👁️ Preview Laporan PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PDF PREVIEW -->
+  <div class="modal-backdrop" id="previewModal">
+    <div class="modal-card neo-card preview-modal-card">
+      <div class="modal-head">
+        <h2 id="previewTitle">Preview Dokumen PDF</h2>
+        <div class="preview-actions">
+          <a id="btnPreviewNewTab" class="pill-dark" target="_blank" style="text-decoration:none;">↗ Tab Baru</a>
+          <a id="btnPreviewDownload" class="glow-cyan-btn sm" style="text-decoration:none;">⬇️ Download</a>
+          <button class="close-btn" id="btnClosePreview">✕</button>
+        </div>
+      </div>
+      <div class="preview-frame-wrap">
+        <iframe id="previewFrame" title="Preview PDF"></iframe>
       </div>
     </div>
   </div>

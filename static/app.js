@@ -204,12 +204,12 @@ function renderTrips() {
           ${t.peserta.map((p, i) => `<span class="p-tag">${i + 1}. ${p}</span>`).join("")}
         </div>
         <div class="tc-actions">
-          <a class="gen-btn" href="/api/trips/${t.id}/generate/rincian" target="_blank">Rincian PDF</a>
-          <a class="gen-btn" href="/api/trips/${t.id}/generate/sppd-depan" target="_blank">SPPD Depan</a>
-          <a class="gen-btn purple" href="/api/trips/${t.id}/generate/nominatif-pdf" target="_blank">Nominatif PDF</a>
-          <a class="gen-btn purple" href="/api/trips/${t.id}/generate/nominatif-xlsx" target="_blank">Nominatif XLSX</a>
-          <a class="gen-btn" href="/api/trips/${t.id}/generate/dprill" target="_blank">DPRill</a>
-          <button class="gen-btn pink" onclick="openPhotoModal(${t.id})">Laporan &amp; Foto (${t.photo_count})</button>
+          <button class="gen-btn" onclick="openPdfPreview('/api/trips/${t.id}/generate/rincian', 'Rincian Biaya — ${t.perusahaan.replace(/'/g, "\\'")}')">👁️ Rincian PDF</button>
+          <button class="gen-btn" onclick="openPdfPreview('/api/trips/${t.id}/generate/sppd-depan', 'SPPD Depan — ${t.perusahaan.replace(/'/g, "\\'")}')">👁️ SPPD Depan</button>
+          <button class="gen-btn purple" onclick="openPdfPreview('/api/trips/${t.id}/generate/nominatif-pdf', 'Daftar Nominatif — ${t.perusahaan.replace(/'/g, "\\'")}')">👁️ Nominatif PDF</button>
+          <a class="gen-btn purple" href="/api/trips/${t.id}/generate/nominatif-xlsx?download=1">⬇️ Nominatif XLSX</a>
+          <button class="gen-btn" onclick="openPdfPreview('/api/trips/${t.id}/generate/dprill', 'DPRill — ${t.perusahaan.replace(/'/g, "\\'")}')">👁️ DPRill</button>
+          <button class="gen-btn pink" onclick="openPhotoModal(${t.id})">👁️ Laporan &amp; Foto (${t.photo_count})</button>
           <button class="pill-dark" style="padding:4px 10px; font-size:11px;" onclick="editTrip(${t.id})">Edit</button>
           <button class="del-x" onclick="deleteTrip(${t.id})">Hapus</button>
         </div>
@@ -380,9 +380,31 @@ document.getElementById("photoFileInput").addEventListener("change", async (e) =
   loadAll();
 });
 
+// PDF PREVIEW MODAL
+window.openPdfPreview = (url, title) => {
+  const sep = url.includes("?") ? "&" : "?";
+  const previewUrl = `${url}${sep}t=${Date.now()}`;
+  const downloadUrl = `${url}${sep}download=1`;
+  document.getElementById("previewTitle").textContent = title || "Preview Dokumen PDF";
+  document.getElementById("previewFrame").src = previewUrl;
+  document.getElementById("btnPreviewNewTab").href = previewUrl;
+  document.getElementById("btnPreviewDownload").href = downloadUrl;
+  document.getElementById("previewModal").classList.add("open");
+};
+
+document.getElementById("btnClosePreview").onclick = () => {
+  document.getElementById("previewModal").classList.remove("open");
+  document.getElementById("previewFrame").src = "about:blank";
+};
+
 document.getElementById("btnDownloadLaporanNow").addEventListener("click", () => {
   const crop = document.getElementById("chkCropGps").checked ? "1" : "0";
-  window.open(`/api/trips/${state.activePhotoTripId}/generate/laporan?crop_gps=${crop}`, "_blank");
+  const t = state.trips.find(x => x.id === state.activePhotoTripId);
+  document.getElementById("photoModal").classList.remove("open");
+  openPdfPreview(
+    `/api/trips/${state.activePhotoTripId}/generate/laporan?crop_gps=${crop}`,
+    `Laporan Perjalanan Dinas — ${t ? t.perusahaan : ""}`
+  );
 });
 document.getElementById("btnClosePhoto").onclick = () => document.getElementById("photoModal").classList.remove("open");
 document.getElementById("btnDonePhoto").onclick = () => document.getElementById("photoModal").classList.remove("open");

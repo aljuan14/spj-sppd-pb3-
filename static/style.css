@@ -442,6 +442,22 @@ body.dark .lan-big { color: var(--cyan-1); }
 }
 .modal-backdrop.open { display: grid; }
 .modal-card { width: 100%; max-width: 720px; max-height: 90vh; overflow-y: auto; }
+.preview-modal-card {
+  max-width: 1120px;
+  height: 90vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.preview-actions { display: flex; align-items: center; gap: 8px; }
+.preview-frame-wrap {
+  flex: 1;
+  background: var(--bg-inset);
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.preview-frame-wrap iframe { width: 100%; height: 100%; border: none; }
 .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
 .modal-head h2 { margin: 0; font-size: 16px; }
 .close-btn { background: none; border: none; color: var(--muted); font-size: 18px; cursor: pointer; }

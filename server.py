@@ -172,7 +172,7 @@ class SPJHandler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
-    def send_file(self, path, download_name=None):
+    def send_file(self, path, download_name=None, inline=False):
         if not os.path.isfile(path):
             self.send_error(HTTPStatus.NOT_FOUND, "File not found")
             return
@@ -184,7 +184,8 @@ class SPJHandler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", ctype)
         self.send_header("Content-Length", str(len(data)))
         if download_name:
-            self.send_header("Content-Disposition", f'attachment; filename="{download_name}"')
+            disp = "inline" if inline else "attachment"
+            self.send_header("Content-Disposition", f'{disp}; filename="{download_name}"')
         self.end_headers()
         self.wfile.write(data)
 
@@ -506,31 +507,32 @@ class SPJHandler(BaseHTTPRequestHandler):
 
         slug = safe_slug(f"{trip['no_st']}_{trip['perusahaan']}")
         crop_gps = qs.get("crop_gps", ["0"])[0] == "1"
+        inline_pdf = qs.get("download", ["0"])[0] != "1"
 
         if module == "rincian":
             out = os.path.join(OUTPUT_DIR, f"Rincian_Biaya_{slug}.pdf")
             build_rincian_pdf(trip, participants, settings, out)
-            return self.send_file(out, os.path.basename(out))
+            return self.send_file(out, os.path.basename(out), inline=inline_pdf)
         if module == "sppd-depan":
             out = os.path.join(OUTPUT_DIR, f"SPPD_Depan_{slug}.pdf")
             build_sppd_depan_pdf(trip, participants, settings, out)
-            return self.send_file(out, os.path.basename(out))
+            return self.send_file(out, os.path.basename(out), inline=inline_pdf)
         if module == "dprill":
             out = os.path.join(OUTPUT_DIR, f"DPRill_{slug}.pdf")
             build_dprill_pdf(trip, participants, settings, out)
-            return self.send_file(out, os.path.basename(out))
+            return self.send_file(out, os.path.basename(out), inline=inline_pdf)
         if module == "nominatif-pdf":
             out = os.path.join(OUTPUT_DIR, f"Nominatif_{slug}.pdf")
             build_nominatif_pdf(trip, participants, settings, out)
-            return self.send_file(out, os.path.basename(out))
+            return self.send_file(out, os.path.basename(out), inline=inline_pdf)
         if module == "nominatif-xlsx":
             out = os.path.join(OUTPUT_DIR, f"Nominatif_{slug}.xlsx")
             build_nominatif_xlsx(trip, participants, settings, out)
-            return self.send_file(out, os.path.basename(out))
+            return self.send_file(out, os.path.basename(out), inline=False)
         if module == "laporan":
             out = os.path.join(OUTPUT_DIR, f"Laporan_{slug}.pdf")
             build_laporan_pdf(trip, participants, settings, photos, out, crop_gps=crop_gps)
-            return self.send_file(out, os.path.basename(out))
+            return self.send_file(out, os.path.basename(out), inline=inline_pdf)
 
         return self.send_error(HTTPStatus.BAD_REQUEST, "Unknown module")
 
